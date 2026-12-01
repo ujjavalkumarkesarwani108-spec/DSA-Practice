@@ -11,13 +11,9 @@ public:
         vector<TreeNode*> v;
         preorder(root,v);
         
-        TreeNode *temp = root;
-        root->left = nullptr;
-        for(int i=1;i<v.size();i++){
-            temp->right = v[i];
+        for(int i=0;i<v.size()-1;i++){
+            v[i]->right = v[i+1];
             v[i]->left = nullptr;
-            if(temp->right) temp = temp->right;
-            else temp->right = nullptr;
         }
     }
 };
