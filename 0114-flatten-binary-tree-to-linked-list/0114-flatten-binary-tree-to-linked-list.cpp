@@ -7,7 +7,7 @@ public:
         TreeNode *curr = root;
         while(curr){
             if(curr->left){
-                // mark right
+                // save the right
                 TreeNode *r = curr->right;
                 curr->right = curr->left;
 
@@ -16,6 +16,8 @@ public:
                 while(pred->right){
                     pred = pred->right;
                 }
+
+                // link
                 pred->right = r;
 
                 // go left
