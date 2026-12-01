@@ -1,28 +1,34 @@
 class Solution {
 public:
-    void preorder(TreeNode *root, vector<TreeNode*>& pre){
-        if(!root) return;
-        stack<TreeNode*> st;
-        st.push(root);
-
-        while(!st.empty()){
-            auto temp = st.top();
-            st.pop();
-
-            pre.push_back(temp);
-
-            if(temp->right) st.push(temp->right);
-            if(temp->left) st.push(temp->left);
-        }
-    }
     void flatten(TreeNode* root) {
-        vector<TreeNode*> pre;
-        preorder(root,pre);
+        if(!root) return;
 
-        int n = pre.size();
-        for(int i=0;i<n-1;i++){
-            pre[i]->right = pre[i+1];
-            pre[i]->left = nullptr;
+        //  MORRIS TRAVERSAL (SOME DIFFERENT)
+        TreeNode *curr = root;
+        while(curr){
+            if(curr->left){
+                // mark right
+                TreeNode *r = curr->right;
+                curr->right = curr->left;
+
+                // pred
+                TreeNode *pred = curr->left;
+                while(pred->right){
+                    pred = pred->right;
+                }
+                pred->right = r;
+
+                // go left
+                curr = curr->left;
+            }
+            else curr = curr->right;
+        }
+
+        // make left's null
+        TreeNode *temp = root;
+        while(temp->right){
+            temp->left = nullptr;
+            temp = temp->right;
         }
     }
 };
