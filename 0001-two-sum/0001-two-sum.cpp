@@ -3,24 +3,16 @@ public:
     vector<int> twoSum(vector<int>& nums, int target) {
         int n = nums.size();
 
-        vector<pair<int,int>> v;
+        unordered_map<int,int> mp;
         for(int i=0;i<n;i++){
-            v.push_back({nums[i],i});
-        }
-
-        sort(v.begin(),v.end());
-        
-        int i = 0,j = n-1;
-        while(i<j){
-            int sum = v[i].first + v[j].first;
-            if(sum == target){
-                return {v[i].second,v[j].second};
+            int diff = target - nums[i];
+            if(mp.contains(diff)){
+                return {i,mp[diff]};
             }
-            else if(sum > target) j--;
-            else i++;
+            else mp[nums[i]] = i;
         }
-
         return {};
+
     }
 };
 
