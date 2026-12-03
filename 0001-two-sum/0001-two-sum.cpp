@@ -7,7 +7,7 @@ public:
         for(int i=0;i<n;i++){
             int diff = target - nums[i];
             if(mp.contains(diff)){
-                return {i,mp[diff]};
+                return {mp[diff],i};
             }
             else mp[nums[i]] = i;
         }
