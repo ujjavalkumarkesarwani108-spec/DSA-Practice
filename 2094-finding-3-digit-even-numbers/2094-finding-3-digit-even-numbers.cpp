@@ -15,22 +15,16 @@ public:
             int c = x;
 
             // temporarily consume all digits
-            dgt[a]--;
-            dgt[b]--;
-            dgt[c]--;
+            dgt[a]--, dgt[b]--, dgt[c]--;
 
             if(dgt[a]>=0 && dgt[b]>=0 && dgt[c]>=0){
                 ans.push_back(i);
             }
 
             // restore all digits
-            dgt[a]++;
-            dgt[b]++;
-            dgt[c]++;
+            dgt[a]++, dgt[b]++, dgt[c]++;
         }
-
-        return ans;
-
+        
         return ans;
     }
 };
