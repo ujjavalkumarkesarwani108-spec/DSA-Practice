@@ -42,25 +42,11 @@ public:
         }
 
         // connecting random pointers
-
-
-
         for(auto [orig,dup] : mp){
             if(orig->random != nullptr){
                 dup->random = mp[orig->random];
             }
-            else dup->random = nullptr;
         }
-
-        //              OR
-
-        // adding null to map for null randoms
-
-        // mp[nullptr] = nullptr;
-
-        // for(auto [orig,dup] : mp){
-        //     if(dup) dup->random = mp[orig->random];
-        // }
 
         return duplicate;
     }
