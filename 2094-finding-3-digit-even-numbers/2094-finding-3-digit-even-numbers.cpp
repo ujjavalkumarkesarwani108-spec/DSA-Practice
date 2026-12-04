@@ -2,10 +2,10 @@ class Solution {
 public:
     vector<int> findEvenNumbers(vector<int>& digits) {
         vector<int> ans;
-        unordered_map<int,int> mp;
+        int dgt[10] = {0};
 
         for(int d : digits){
-            mp[d]++;
+            dgt[d]++;
         }
 
         for(int i=100;i<999;i+=2){
@@ -14,24 +14,22 @@ public:
             int b = x % 10; x /= 10;
             int c = x;
 
-            if(mp.contains(a)){
-                mp[a]--;
-                if(mp[a]==0) mp.erase(a);
+            // temporarily consume all digits
+            dgt[a]--;
+            dgt[b]--;
+            dgt[c]--;
 
-                if(mp.contains(b)){
-                    mp[b]--;
-                    if(mp[b]==0) mp.erase(b);
-
-                    if(mp.contains(c)){
-                        ans.push_back(i);
-                    }
-
-                    mp[b]++;
-                }
-
-                mp[a]++;
+            if(dgt[a]>=0 && dgt[b]>=0 && dgt[c]>=0){
+                ans.push_back(i);
             }
+
+            // restore all digits
+            dgt[a]++;
+            dgt[b]++;
+            dgt[c]++;
         }
+
+        return ans;
 
         return ans;
     }
