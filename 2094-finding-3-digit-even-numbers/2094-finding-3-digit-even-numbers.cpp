@@ -17,28 +17,21 @@ public:
 
             if(mp.contains(a)){
                 mp[a]--;
-                if(mp[a] == 0) mp.erase(a);
-            }
-            else continue;
-            if(mp.contains(b)){
-                mp[b]--;
-                if(mp[b] == 0) mp.erase(b);
-            }
-            else{
-                mp[a]++;
-                continue;
-            }
-            if(mp.contains(c)){
-                mp[c]--;
-                if(mp[c] == 0) mp.erase(c);
-            }
-            else{
-                mp[a]++; mp[b]++;
-                continue;
-            }
+                if(mp[a]==0) mp.erase(a);
 
-            ans.push_back(i);
-            mp[a]++; mp[b]++; mp[c]++;
+                if(mp.contains(b)){
+                    mp[b]--;
+                    if(mp[b]==0) mp.erase(b);
+
+                    if(mp.contains(c)){
+                        ans.push_back(i);
+                    }
+
+                    mp[b]++;
+                }
+
+                mp[a]++;
+            }
         }
 
         return ans;
