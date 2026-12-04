@@ -1,7 +1,6 @@
 class Solution {
 public:
     vector<int> findEvenNumbers(vector<int>& digits) {
-        int n = digits.size();
         vector<int> ans;
         unordered_map<int,int> mp;
 
@@ -13,7 +12,7 @@ public:
             int x = i;
             int a = x % 10; x /= 10;
             int b = x % 10; x /= 10;
-            int c = x % 10;
+            int c = x;
 
             if(mp.contains(a)){
                 mp[a]--;
