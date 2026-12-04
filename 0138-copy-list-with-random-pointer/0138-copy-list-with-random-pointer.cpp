@@ -1,70 +1,68 @@
-// class Node {
-// public:
-//     int val;
-//     Node* next;
-//     Node* random;
-// };
+/*
+// Definition for a Node.
+class Node {
+public:
+    int val;
+    Node* next;
+    Node* random;
+    
+    Node(int _val) {
+        val = _val;
+        next = NULL;
+        random = NULL;
+    }
+};
+*/
+
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        // step - 1  (create deep copy without random ptr)
         Node *dummy = new Node(108);
         Node *td = dummy;
         Node *temp = head;
+
         while(temp){
             Node *newNode = new Node(temp->val);
             td->next = newNode;
-            td = td->next;
             temp = temp->next;
+            td = td->next;
         }
+        
         Node *duplicate = dummy->next;
+        
+        // map filling
+        unordered_map<Node*,Node*> mp;      // < original, duplicate >
 
-        // step - 2 (join both lists alternatively)
-        dummy = new Node(108);
-        td = dummy;
-        Node *a = head;
-        Node *b = duplicate;
-
-        while(b){
-            td->next = a;
-            a = a->next;
-            td = td->next;
-
-            td->next = b;
-            b = b->next;
+        temp = head;
+        td = duplicate;
+        while(temp){
+            mp[temp] = td;
+            temp = temp->next;
             td = td->next;
         }
-        dummy = dummy->next;
 
-        // step - 3 (assigning random pointers of duplicate)
-        Node *t1 = dummy,*t2;
-        while(t1){
-            t2 = t1->next;
-            if(t1->random) t2->random = t1->random->next;    // vvimp
-            t1 = t1->next->next;
+        // connecting random pointers
+
+
+
+        for(auto [orig,dup] : mp){
+            if(orig->random != nullptr){
+                dup->random = mp[orig->random];
+            }
+            else dup->random = nullptr;
         }
 
-        // step - 4 (removing alternate connections)
-        Node *d1 = new Node(108);
-        Node *d2 = new Node(108);
-        t1 = d1;
-        t2 = d2;
-        Node *t = dummy;
-        while(t){
-            t1->next = t;
-            t1 = t1->next;
-            t = t->next;
+        //              OR
 
-            t2->next = t;
-            t2 = t2->next;
-            t = t->next;
-        }
-        t1->next = NULL;
-        t2->next = NULL;
-        d1 = d1->next;
-        d2 = d2->next;
+        // adding null to map for null randoms
 
-        return d2;
+        // mp[nullptr] = nullptr;
+
+        // for(auto [orig,dup] : mp){
+        //     if(dup) dup->random = mp[orig->random];
+        // }
+
+        return duplicate;
     }
 };
 
