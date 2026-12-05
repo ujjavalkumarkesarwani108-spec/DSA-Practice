@@ -8,24 +8,24 @@ public:
         for(int i=0;i<n;i++){
             prefSum += nums[i];
 
-            if(prefSum == k && i<n-1){
-                int k = i;
-                while(k<n-1 && nums[k]==nums[k+1]) k++;
-                if(k<n-1){
-                    swap(nums[i],nums[k+1]);
+            if(prefSum == k){
+                if(i == n-1) return {};
+
+                int j = i+1;
+                while(j<n && nums[i]==nums[j]) j++;
+                if(j<n){
+                    swap(nums[i],nums[j]);
                     return nums;
                 }
-                else{
-                    k = i;
-                    while(k>0 && nums[k]== nums[k-1]) k--;
-                    if(k>0){
-                        swap(nums[i+1],nums[k-1]);
-                        return nums;
-                    }
+
+                j = i-1;
+                while(j>=0 && nums[i]==nums[j]) j--;
+                if(j>=0){
+                    swap(nums[i+1],nums[j]);
+                    return nums;
                 }
-            }
-            if(prefSum == k){
-                return {};
+
+                return {};      // as all above conditions have return's if any were not met then it's an impossible case
             }
         }
         return nums;
