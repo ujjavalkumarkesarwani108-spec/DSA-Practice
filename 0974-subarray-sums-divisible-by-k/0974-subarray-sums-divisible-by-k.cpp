@@ -3,14 +3,13 @@ public:
     int subarraysDivByK(vector<int>& nums, int k) {
         int n = nums.size();
         unordered_map<int,int> mp;
+        mp[0] = 1;      // it handles if(currSum % k == 0) count++; in loop
 
         int count = 0;
         int currSum = 0;
 
         for(int i=0;i<n;i++){
             currSum += nums[i];
-
-            if(currSum % k == 0) count++;
 
             int rem = ((currSum % k) + k) % k;
             if(mp.find(rem) != mp.end()){
