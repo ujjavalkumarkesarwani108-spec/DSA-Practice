@@ -8,7 +8,7 @@ public:
 
             int tgt = (k - rem) % k;
 
-            if(remainder[tgt] != 0){
+            if(remainder[tgt]){
                 remainder[tgt]--;
             }
             else remainder[rem]++;
