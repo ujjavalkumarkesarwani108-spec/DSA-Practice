@@ -15,9 +15,10 @@ class Solution {
             if(mp.find(tgt) != mp.end()){
                 ans = max(ans,(i - mp[tgt]));
             }
-            if(mp.find(left) == mp.end()){
-                mp[left] = i;
-            }
+            // all three valid for storing only first occurence of left
+            // mp.insert({left,i});
+            mp.try_emplace(left,i);
+            // mp.emplace(left,i);
         }
         
         return ans;
