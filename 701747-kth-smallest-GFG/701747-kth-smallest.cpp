@@ -1,7 +1,7 @@
 class Solution {
   public:
     int kthSmallest(vector<int> &arr, int k) {
-        nth_element(arr.begin(),arr.begin() + (k-1), arr.end());
+        nth_element(arr.begin(),arr.begin() + (k-1), arr.end(),less<int>{});
         
         return arr[k-1];
     }
