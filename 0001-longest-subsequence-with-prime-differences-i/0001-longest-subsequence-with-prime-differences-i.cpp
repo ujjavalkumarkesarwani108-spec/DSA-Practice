@@ -2,7 +2,7 @@ class Solution {
 public:
     int longestGoodSubsequence(vector<int>& nums) {
         int n = nums.size();
-        bitset<10000> bt;
+        bitset<100> bt;
         bt.set();
         
         bt[0] = 0, bt[1] = 0;
