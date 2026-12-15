@@ -25,10 +25,8 @@ class Solution {
                 while(pred->right && pred->right != r){
                     pred = pred->right;
                 }
-                if(pred->right == nullptr){
-                    pred->right = r;
-                    curr = curr->left;
-                }
+                pred->right = r;
+                curr = curr->left;
             }
             else curr = curr->right;
         }
