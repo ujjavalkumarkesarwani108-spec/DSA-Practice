@@ -29,10 +29,7 @@ class Solution {
                 else ans[i] = right.top();
             }
             else{
-                int leftMiddle = left.top();
-                int rightMiddle = right.top();
-                
-                ans[i] = leftMiddle + (rightMiddle - leftMiddle)/2.0;
+                ans[i] = left.top() + (right.top() - left.top())/2.0;
             }
         }
         
