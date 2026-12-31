@@ -12,7 +12,6 @@ class Solution {
         find(arr,ans,prod,i+1, picked);
     }
     int minProd(vector<int>& arr) {
-        if(arr.size() == 1) return arr[0];
         int ans = INT_MAX;
         find(arr,ans,1,0,false);
         
